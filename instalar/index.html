@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar no computador · Carambeí Clínico</title>
+<meta name="theme-color" content="#1360c5">
+<link rel="icon" href="../favicon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#0f1b2d; --muted:#4d5b70; --line:#d8e0ea;
+    --brand:#1360c5; --brand-ink:#0b3470; --brand-soft:#e8f1fd; --ok:#0f6b3a; --ok-soft:#e6f5ec;
+    --warn:#8a4b00; --warn-soft:#fff4e0; --code:#0f1b2d; --code-ink:#e8eefb;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1420; --card:#142033; --ink:#e8eefb; --muted:#9fb0c8; --line:#26364d;
+      --brand:#5fa4fd; --brand-ink:#0b1b33; --brand-soft:#16273e; --ok:#6fd49b; --ok-soft:#10301f;
+      --warn:#ffc277; --warn-soft:#33240c; --code:#0a1220; --code-ink:#dbe6fa; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:780px;margin:0 auto;padding:28px 20px 56px}
+  header.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  header.top img{width:52px;height:52px;border-radius:12px;background:#fff}
+  header.top b{display:block;font-size:19px;line-height:1.2}
+  header.top span{color:var(--muted);font-size:14px}
+  h1{font-size:clamp(28px,5vw,38px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+  h2{font-size:21px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 12px}
+  .lead{font-size:19px;color:var(--muted);max-width:60ch;margin-bottom:26px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;margin:0 0 18px}
+  section.main{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-weight:600;font-size:18px;line-height:1.1;border:0;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;
+       background:var(--brand);color:#fff;min-height:52px}
+  @media (prefers-color-scheme: dark){ .btn{color:var(--brand-ink)} }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible,summary:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+  .btn[disabled]{background:var(--line);color:var(--muted);cursor:not-allowed;filter:none}
+  .btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+  .btn svg{flex:none}
+  .status{margin:14px 0 0;padding:11px 14px;border-radius:10px;font-size:16px;background:var(--brand-soft);color:var(--ink)}
+  .status.ok{background:var(--ok-soft);color:var(--ok)}
+  .status.warn{background:var(--warn-soft);color:var(--warn)}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:first-of-type{margin-top:10px}
+  summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;line-height:1;color:var(--brand)}
+  details[open] summary::after{content:"–"}
+  ol{margin:12px 0 0;padding-left:1.35em}
+  ol li{margin:0 0 8px}
+  li::marker{color:var(--brand);font-weight:700}
+  kbd{font:600 .9em "Geist Mono",ui-monospace,Consolas,monospace;background:var(--brand-soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  pre{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--code);color:var(--code-ink);overflow:auto;font:400 14px/1.5 "Geist Mono",ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .copy{font-family:inherit;font-weight:600;font-size:15px;line-height:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:42px}
+  .copy:hover{border-color:var(--brand)}
+  .addr{font:500 15px "Geist Mono",ui-monospace,Consolas,monospace;background:var(--brand-soft);border-radius:8px;padding:6px 10px;word-break:break-all}
+  .small{font-size:15px;color:var(--muted)}
+  footer{margin-top:30px;color:var(--muted);font-size:14px}
+  footer a{color:var(--brand)}
+  [hidden]{display:none!important}
+  @media print{ .btn,.copy{display:none} body{background:#fff;color:#000} }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <img src="../app-icons/icon-192.png" alt="" width="52" height="52">
+    <div><b>Carambeí Clínico</b><span>Pronto Atendimento Municipal de Carambeí</span></div>
+  </header>
+
+  <h1>Instalar no computador</h1>
+  <p class="lead">O programa abre o Carambeí Clínico em uma janela própria, com ícone na área de trabalho. Quando o site é atualizado, o programa mostra a versão nova sozinho: não é preciso instalar de novo.</p>
+
+  <section class="card main" aria-labelledby="t-instalar">
+    <h2 id="t-instalar">Instalar o programa</h2>
+    <p>Use o Microsoft Edge ou o Google Chrome. Leva menos de um minuto.</p>
+    <button class="btn" id="instalar" type="button" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+      Instalar agora
+    </button>
+    <p class="status" id="estado" role="status">Verificando se este navegador permite a instalação…</p>
+
+    <details id="d-edge">
+      <summary>Passo a passo no Microsoft Edge</summary>
+      <ol>
+        <li>Deixe esta página (ou o site) aberta no Edge.</li>
+        <li>Clique nos três pontinhos <kbd>⋯</kbd> no canto superior direito.</li>
+        <li>Escolha <b>Aplicativos</b> e depois <b>Instalar este site como um aplicativo</b>.</li>
+        <li>Clique em <b>Instalar</b>. Se aparecer a opção <b>Criar atalho na área de trabalho</b>, deixe marcada.</li>
+      </ol>
+    </details>
+    <details id="d-chrome">
+      <summary>Passo a passo no Google Chrome</summary>
+      <ol>
+        <li>Deixe esta página (ou o site) aberta no Chrome.</li>
+        <li>Clique nos três pontinhos <kbd>⋮</kbd> no canto superior direito.</li>
+        <li>Escolha <b>Transmitir, salvar e compartilhar</b> e depois <b>Instalar página como app</b>. O nome do item pode variar um pouco conforme a versão.</li>
+        <li>Clique em <b>Instalar</b>. O ícone aparece na área de trabalho e no menu Iniciar.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card" id="s-bat" aria-labelledby="t-bat">
+    <h2 id="t-bat">Plano B para Windows: atalho pronto</h2>
+    <p>Se o botão acima não funcionar, baixe este arquivo e abra com dois cliques. Ele cria o atalho <b>Carambei Clinico</b> na área de trabalho e no menu Iniciar, abrindo o site em janela própria no Edge ou no Chrome que já estão no computador.</p>
+    <div class="row">
+      <a class="btn ghost" id="baixar" href="./Instalar-Carambei-Clinico.bat" download>Baixar o atalho para Windows</a>
+    </div>
+    <p class="small" style="margin-top:12px">O Windows ou o navegador pode avisar que é um arquivo que “pode prejudicar o computador”, como acontece com qualquer arquivo .bat. Ele é só um texto de poucas linhas: dá para abrir no Bloco de Notas e conferir. Para continuar, escolha <b>Manter</b> e depois <b>Executar mesmo assim</b>. Em computadores com bloqueio da prefeitura, use o botão acima ou peça ao setor de TI.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t-end">
+    <h2 id="t-end">Endereço do site</h2>
+    <p class="small">Para mandar para as UBS e para a equipe do PA.</p>
+    <div class="row"><span class="addr" id="endereco"></span><button class="copy" type="button" data-copy="#endereco">Copiar endereço</button></div>
+    <details>
+      <summary>Como o programa se atualiza</summary>
+      <p style="margin-top:10px">O programa carrega o site pela internet toda vez que é aberto. Quando o conteúdo muda, a versão nova aparece na próxima abertura (ou ao recarregar a janela com <kbd>Ctrl</kbd> + <kbd>R</kbd>). Se o computador ficar sem internet, ele abre a última versão que já tinha carregado.</p>
+    </details>
+    <details>
+      <summary>Para o setor de TI: instalar em vários computadores</summary>
+      <p style="margin-top:10px">Com a política <b>WebAppInstallForceList</b>, o Edge e o Chrome instalam o programa sozinhos em todos os computadores gerenciados, sem ação do usuário. Valor da política:</p>
+      <pre id="politica">[{"url":"https://josesalesmota-coder.github.io/carambei-clinico/","default_launch_container":"window","create_desktop_shortcut":true}]</pre>
+      <div class="row"><button class="copy" type="button" data-copy="#politica">Copiar política</button></div>
+      <p class="small" style="margin-top:12px">Registro do Windows: <b>HKLM\SOFTWARE\Policies\Microsoft\Edge</b> (Edge) ou <b>HKLM\SOFTWARE\Policies\Google\Chrome</b> (Chrome), valor <b>WebAppInstallForceList</b>, tipo REG_SZ. Também pode ser configurada por Política de Grupo ou Intune. Em alguns computadores o atalho na área de trabalho só aparece depois da primeira abertura do navegador.</p>
+    </details>
+  </section>
+
+  <footer>Carambeí Clínico · Pronto Atendimento Municipal de Carambeí. <a href="../">Voltar ao site</a></footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var BASE = 'https://josesalesmota-coder.github.io/carambei-clinico/';
+  var $ = function(id){ return document.getElementById(id); };
+  var btn = $('instalar'), estado = $('estado');
+  var inFrame = false; try { inFrame = window.self !== window.top; } catch(e){ inFrame = true; }
+  var host = location.hostname;
+  var oficial = !inFrame && (/\.github\.io$/.test(host) || host === 'localhost' || host === '127.0.0.1');
+  var ua = navigator.userAgent;
+  var isEdge = /Edg\//.test(ua), isChrome = /Chrome\//.test(ua) && !isEdge && !/OPR\//.test(ua);
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+  $('endereco').textContent = oficial ? (location.origin + location.pathname.replace(/instalar\/(index\.html)?$/, '')) : BASE;
+  if (isEdge) $('d-edge').open = true; else if (isChrome) $('d-chrome').open = true; else { $('d-edge').open = true; }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(b){
+    b.addEventListener('click', function(){
+      var t = document.querySelector(b.getAttribute('data-copy')).textContent.trim();
+      var done = function(){ var o = b.textContent; b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = o; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){});
+    });
+  });
+
+  function set(msg, kind){ estado.textContent = msg; estado.className = 'status' + (kind ? ' ' + kind : ''); }
+
+  if (!oficial) {
+    $('s-bat').hidden = true;
+    set('Esta é uma cópia de visualização. Para instalar, abra o endereço oficial do site: ' + BASE + 'instalar/', 'warn');
+    return;
+  }
+  if (standalone) { btn.hidden = true; set('O programa já está instalado e aberto neste computador.', 'ok'); return; }
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('../sw.js').catch(function(){});
+  }
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; btn.disabled = false;
+    set('Pronto para instalar. Clique no botão azul.', 'ok');
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null; btn.hidden = true;
+    set('Instalado! Procure o ícone “Carambeí” na área de trabalho ou no menu Iniciar.', 'ok');
+  });
+  btn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(r){
+      if (r && r.outcome === 'dismissed') set('Instalação cancelada. Clique em “Instalar agora” quando quiser.');
+      deferred = null;
+    });
+  });
+  setTimeout(function(){
+    if (!deferred && btn.disabled) {
+      set(isEdge || isChrome
+        ? 'O navegador não ofereceu a instalação automática (talvez o programa já esteja instalado neste computador). Use o passo a passo abaixo ou o atalho pronto para Windows.'
+        : 'Este navegador não instala sites como programa. Abra esta página no Microsoft Edge ou no Google Chrome.', 'warn');
+    }
+  }, 2500);
+
+})();
+</script>
+</body>
+</html>

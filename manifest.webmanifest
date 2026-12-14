@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fa",
-  "theme_color": "#c2410c",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1360c5",
   "icons": [
     {
       "src": "app-icons/icon-192.png",
@@ -22,5 +22,10 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "categories": [
+    "medical",
+    "health"
+  ],
+  "orientation": "any"
 }

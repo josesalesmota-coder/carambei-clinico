@@ -1,0 +1,1 @@
+import{mr as e}from"./index-DlrUac0e.r2612b.js";import{t}from"./prescription-editor-CNPvbjyc.r2612b.js";var n=e();function r(){return(0,n.jsx)(t,{mode:`observation`})}export{r as default};
